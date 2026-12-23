@@ -45,14 +45,14 @@ Open `validate.ipynb` in Jupyter Notebook, JupyterLab, or Google Colab and run a
 
 ## How the notebook code works
 
-The notebook keeps the check small and readable:
+The notebook contains four cells, run from top to bottom:
 
-1. **Load the CSVs.** The first cell imports pandas and reads `practice-data.csv` and `validation-template.csv`. It preserves case IDs as text and replaces blank validation cells with empty strings.
-2. **Define and apply the logic.** `check_output()` first rejects missing values. It then converts inputs to integers, rejects anything outside `0` and `1`, returns `0` when reset is active, and otherwise returns `enable AND input_a AND input_b`. The cell applies this function to every practice row, compares each observed output with `expected_output`, and labels each row PASS or FAIL.
-3. **Check the validation scenarios.** The notebook defines three input vectors: a normal all-high enabled case, a blank `input_b`, and an out-of-range `input_a=2`. It computes each observed result and compares it with the expected category in the validation template. The blank case must produce `INVALID/ERROR`; the out-of-range case must produce `CONSTRAINT VIOLATION`.
-4. **Summarize.** The final cell counts PASS results across both tables, prints the total, and raises an assertion if any case failed.
+1. **Import data.** The first cell imports pandas and loads `practice-data.csv` and `validation-template.csv`. It keeps case IDs as text and changes blank validation fields to empty strings.
+2. **Evaluate practice rows.** `check_output()` rejects missing inputs, converts present inputs to integers, and rejects values outside `0` and `1`. It returns `0` when reset is active; otherwise it calculates `enable AND input_a AND input_b`. The cell applies this function to each practice row, compares the result with `expected_output`, and labels each row PASS or FAIL.
+3. **Evaluate the three validation cases.** The notebook defines synthetic input vectors for a normal case, a blank `input_b`, and an invalid `input_a=2`. It calculates each observed result. `expected_category()` shortens the longer expected descriptions in the CSV to the result labels `INVALID/ERROR` and `CONSTRAINT VIOLATION`, so the comparison uses consistent text. The cell then assigns PASS or FAIL for each validation case.
+4. **Summarize results.** The last cell adds the passing practice and validation rows, prints the total, and raises an assertion if the count is below the total.
 
-Run the cells from top to bottom because later cells use the data and function created earlier. The displayed PASS results are produced by these comparisons; the notebook does not rely on the pre-filled `pass_fail` column as proof.
+The PASS labels come from comparing computed observations with expected values. The notebook does not use the CSV's pre-filled `pass_fail` text as the verification result.
 
 ## Files and workflow
 
