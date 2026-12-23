@@ -1,0 +1,17 @@
+case_id,reset,enable,input_a,input_b,expected_output,Logic
+T01,0,0,0,0,0,disable
+T02,0,0,0,1,0,disable
+T03,0,0,1,0,0,disable
+T04,0,0,1,1,0,disable
+T05,0,1,0,0,0,Enabled(0 AND 0 = 0 )
+T06,0,1,0,1,0,Enabled(0 AND 1 = 0 )
+T07,0,1,1,0,0,Enabled(1 AND 0 = 0 )
+T08,0,1,1,1,1,Enabled(1 AND 1 = 1 )
+T09,1,0,0,0,0,Reset
+T10,1,0,0,1,0,Reset
+T11,1,0,1,0,0,Reset
+T12,1,0,1,1,0,Reset
+T13,1,1,0,0,0,Reset override
+T14,1,1,0,1,0,Reset override
+T15,1,1,1,0,0,Reset override
+T16,1,1,1,1,0,Reset override
