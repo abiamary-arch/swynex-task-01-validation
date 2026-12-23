@@ -1,4 +1,0 @@
-test_id,test_case,expected,observed,pass_fail,evidence
-T01,"Normal input (T08: reset=0, enable=1, input_a=1, input_b=1)",1,1,Pass,Tested T08 against the equation output=~reset.enable.input_a.input_b
-T02,"Missing or empty input (Synthetic Case: reset=0, enable=1, input_a=1, input_b=<blank)",INVALID/ERROR(do not consider b as 0),INVALID/ERROR,Pass,Input_b should not be automatically condsidered as 0 even though no value was assigned to it
-T03,"Constraint violation (Synthetic Case: reset=0, enable=1, input_a=2, input_b=1)",CONSTRAINT VIOLATION,CONSTRAINT VIOLATION,Pass,"Input_a=2 out of the binary range {0,1}"
