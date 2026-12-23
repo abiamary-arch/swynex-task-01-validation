@@ -37,7 +37,7 @@ The machine-readable truth table is `practice-data.csv`; `Logic` records the sup
 | T02 | reset=0, enable=1, a=1, b blank | INVALID/ERROR | INVALID/ERROR | PASS |
 | T03 | reset=0, enable=1, a=2, b=1 | CONSTRAINT VIOLATION | CONSTRAINT VIOLATION | PASS |
 
-`validation-cases.csv` preserves the provided validation template values. The notebook imports both CSV files, checks the practice data, evaluates the three synthetic vectors, and compares the outputs with the expected results. Missing input is rejected and is never silently treated as zero. The synthetic edge vectors are defined in the notebook because the source validation CSV records them in descriptive text rather than separate input columns.
+`validation-cases.csv` preserves the provided validation template values; `validation-template.csv` is the matching filename used by the supplied notebook. The notebook imports both CSV files, checks the practice data, evaluates the three synthetic vectors, and compares the outputs with the expected results. Missing input is rejected and is never silently treated as zero. The synthetic edge vectors are defined in the notebook because the source validation CSV records them in descriptive text rather than separate input columns.
 
 ## Reproduce
 
