@@ -43,6 +43,17 @@ The machine-readable truth table is `practice-data.csv`; `Logic` records the sup
 
 Open `validate.ipynb` in Jupyter Notebook, JupyterLab, or Google Colab and run all cells. It requires Python 3 and pandas. The final cell reports 19/19 checks passed and raises an error if any case fails.
 
+## How the notebook code works
+
+The notebook keeps the check small and readable:
+
+1. **Load the CSVs.** The first cell imports pandas and reads `practice-data.csv` and `validation-template.csv`. It preserves case IDs as text and replaces blank validation cells with empty strings.
+2. **Define and apply the logic.** `check_output()` first rejects missing values. It then converts inputs to integers, rejects anything outside `0` and `1`, returns `0` when reset is active, and otherwise returns `enable AND input_a AND input_b`. The cell applies this function to every practice row, compares each observed output with `expected_output`, and labels each row PASS or FAIL.
+3. **Check the validation scenarios.** The notebook defines three input vectors: a normal all-high enabled case, a blank `input_b`, and an out-of-range `input_a=2`. It computes each observed result and compares it with the expected category in the validation template. The blank case must produce `INVALID/ERROR`; the out-of-range case must produce `CONSTRAINT VIOLATION`.
+4. **Summarize.** The final cell counts PASS results across both tables, prints the total, and raises an assertion if any case failed.
+
+Run the cells from top to bottom because later cells use the data and function created earlier. The displayed PASS results are produced by these comparisons; the notebook does not rely on the pre-filled `pass_fail` column as proof.
+
 ## Files and workflow
 
 - `practice-data.csv`: supplied practice inputs and expected outputs, copied from the provided output file.
